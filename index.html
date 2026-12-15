@@ -58,6 +58,7 @@
   .card img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); margin-top: 12px; display: block; }
   .card a { color: var(--accent); }
   .caption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  code { font-size: 14px; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; }
   footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
 </style>
 </head>
@@ -76,13 +77,67 @@
   <section class="how">
     <h2>How I pick each build</h2>
     <ol>
-      <li>An agent I built reads ~28,000 open roles at 200+ companies, four mornings a week.</li>
+      <li>An agent I built reads 30,000+ open roles at 300+ companies, four mornings a week.</li>
       <li>It surfaces the problems those companies keep hiring people to solve.</li>
       <li>I pick one I can build in about 6 hours, ship it, and post what worked and what broke.</li>
     </ol>
   </section>
 
   <h2 class="section">Builds</h2>
+
+  <article class="card">
+    <div class="meta"><span class="pill">Shipped</span><span>Week 6 · Dec 2026</span></div>
+    <h3>People Helpdesk</h3>
+    <p>A Slack helpdesk for People-team questions. Employees type <code>/askpeople</code> and get an answer from the company handbook in about 30 seconds, with the exact rule quoted underneath. If the handbook doesn't cover it, a person does.</p>
+    <ul>
+      <li>Code checks every answer before anyone sees it: the quote must appear word for word in the cited rule, that rule must be one the search returned, and every number in the answer must appear in it. If any check fails, the question goes to the People team.</li>
+      <li>Harassment or safety reports, questions about someone else's private info, and attempts to override instructions go to a person in code before Claude ever sees them. Their text is never stored.</li>
+      <li>Tested on 42 hand-labeled questions: 32 of 32 on the tuning set and 10 of 10 on a held-out set never used for tuning. Reviewing my own build, I found the code proved the quote was real but not that the answer matched it, so I added the number check.</li>
+      <li>At most 2 Claude calls per question, a daily cap, and a weekly report computed in code. 34 automated tests.</li>
+    </ul>
+    <img style="max-width:340px" src="assets/people-helpdesk.png" alt="A Slack answer to a PTO question with the handbook rule quoted underneath" loading="lazy">
+    <p class="stack"><span class="label">Why this one:</span> People teams are hiring for AI that answers employees' questions without making things up.</p>
+    <p class="stack"><span class="label">Stack:</span> Python · Claude API · Slack · Vercel · GitHub Actions · SQLite · pytest.</p>
+    <p><a href="https://github.com/Nashmahler/people-helpdesk">View the repo →</a></p>
+  </article>
+
+  <article class="card">
+    <div class="meta"><span class="pill">Shipped</span><span>Week 5 · Dec 2026</span></div>
+    <h3>Onboarding Agent, part 2: Slack approvals and Okta</h3>
+    <p>Approvals living in GitHub was the weakest part of Week 3, so I moved them to where managers already work, then connected the agent to Okta.</p>
+    <ul>
+      <li>Managers approve or reject a new hire's plan with buttons in Slack. A small Vercel function checks Slack's request signature and an approver list before anything happens, and records who approved from their Slack identity.</li>
+      <li>Approving a plan creates the new hire's Okta account as staged, so they can't sign in early. It activates on their start date, computed in code, and offboarding is one button.</li>
+      <li>The agent only touches accounts it created, a database trigger refuses an Okta account without an approved plan, and the API token is never logged.</li>
+    </ul>
+    <p class="stack"><span class="label">Stack:</span> Python · Claude API · Slack · Okta API · Vercel · SQLite · GitHub Actions.</p>
+    <p><a href="https://nashmahler.github.io/onboarding-agent/">See the dashboard →</a> · <a href="https://github.com/Nashmahler/onboarding-agent">Code →</a></p>
+  </article>
+
+  <article class="card">
+    <div class="meta"><span class="pill">Shipped</span><span>Week 4 · Nov 2026</span></div>
+    <h3>Lead Router</h3>
+    <p>Routes inbound demo requests the way a RevOps team would: enriches the company in Clay, scores the fit, assigns the right rep in Salesforce, and drafts a first-touch email that a rep approves before anything is sent.</p>
+    <ul>
+      <li>Scores, routing and dates are computed in code, never by the model, and every score saves its reasons. Mismatched enrichment data is flagged for a person instead of guessed.</li>
+      <li>Writes to Salesforce through the REST API with an external-ID upsert, so a re-run updates records instead of duplicating them. Against a live org: 6 created, then 6 updated and 0 duplicates. The live test caught a bug the mocked tests missed.</li>
+      <li>Nothing is sent until a rep approves it, enforced in the database, not just the prompt. At most 2 Claude calls per lead. 140+ automated tests.</li>
+    </ul>
+    <p class="stack"><span class="label">Stack:</span> Python · Salesforce REST API · Clay · Claude API · SQLite · Slack · GitHub Actions.</p>
+    <p><a href="https://nashmahler.github.io/lead-router/">See the dashboard →</a> · <a href="https://github.com/Nashmahler/lead-router">Code →</a></p>
+  </article>
+
+  <article class="card">
+    <div class="meta"><span class="pill">Shipped</span><span>Week 3 · Nov 2026</span></div>
+    <h3>Onboarding Agent</h3>
+    <p>When a new hire accepts their offer, it starts onboarding right away: builds the checklist with owners and due dates, has Claude draft a first-week plan, and posts a welcome in Slack once the manager approves.</p>
+    <ul>
+      <li>Due dates, counts and "overdue" are computed in code and SQL, skipping weekends and company holidays. The model only writes the plan text.</li>
+      <li>Nothing reaches a new hire until a named person approves it, enforced by a database trigger. A rejected draft keeps its reason, and the next run drafts a fresh one.</li>
+      <li>Every run is logged, every failure alerts in Slack, and Claude calls are capped at 3 per new hire. 180+ automated tests.</li>
+    </ul>
+    <p class="stack"><span class="label">Stack:</span> Python · Claude API · SQLite · Slack · GitHub Actions · GitHub Pages.</p>
+  </article>
 
   <article class="card">
     <div class="meta"><span class="pill">Shipped</span><span>Week 2 bonus · Nov 2026</span></div>
@@ -118,12 +173,12 @@
   <article class="card">
     <div class="meta"><span class="pill">Shipped</span><span>Week 1 · Nov 2026</span></div>
     <h3>Build Radar — an agent that tells me what to build next</h3>
-    <p>Four mornings a week it pulls every open role from 200+ companies' public job boards, filters to roles that ask for AI, agents, or automation, and sends me a message with the problems companies keep hiring for, plus one build idea.</p>
+    <p>Four mornings a week it pulls every open role from 300+ companies' public job boards, filters to roles that ask for AI, agents, or automation, and sends me a message with the problems companies keep hiring for, plus one build idea.</p>
     <ul>
-      <li>Started at ~4,500 postings from 20 companies; now reads ~28,000 per run from 200+ companies across Ashby, Greenhouse, and Lever.</li>
+      <li>Started at ~4,500 postings from 20 companies; now reads 30,000+ per run from 300+ companies across Ashby, Greenhouse, and Lever.</li>
       <li>Claude groups the recurring problems. Code computes the posting counts, so they never come from the model's say-so.</li>
       <li>Claude calls are hard-capped per run and enforced in code, so a run costs pennies.</li>
-      <li>Runs on GitHub Actions on a schedule and delivers to my phone. 160 automated tests.</li>
+      <li>Runs on GitHub Actions on a schedule and delivers to my phone. 200+ automated tests.</li>
       <li>Built in one afternoon with Claude Code.</li>
     </ul>
     <img src="assets/build-radar.jpg" alt="A Build Radar message listing trending problems in AI hiring and a suggested build idea" loading="lazy">
