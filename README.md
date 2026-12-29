@@ -8,6 +8,8 @@ An agent I built reads 30,000+ open roles at 300+ companies four mornings a week
 
 | Week | Build | Status |
 |---|---|---|
+| 8 | [Diligence Agent](https://github.com/Nashmahler/diligence-agent): checks clean energy tax credit deals against a diligence checklist, quotes every fact, and flags what's missing and who owns it | Building |
+| 7 | [Garage Log](https://github.com/Nashmahler/garage-log): care updates and a verified market watch for a collector-car storage shop ([try it](https://nashmahler.github.io/garage-log/)) | Shipped |
 | 6 | [People Helpdesk](https://github.com/Nashmahler/people-helpdesk): a Slack helpdesk that answers from the handbook, checks every answer in code, and hands everything else to a person | Shipped |
 | 5 | [Onboarding Agent, part 2](https://github.com/Nashmahler/onboarding-agent): Slack approval buttons and Okta account setup | Shipped |
 | 4 | [Lead Router](https://github.com/Nashmahler/lead-router): routes inbound demo requests into Salesforce with no duplicates ([dashboard](https://nashmahler.github.io/lead-router/)) | Shipped |

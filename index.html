@@ -86,6 +86,34 @@
   <h2 class="section">Builds</h2>
 
   <article class="card">
+    <div class="meta"><span class="pill wip">Building</span><span>Week 8 · Dec 2026</span></div>
+    <h3>Diligence Agent</h3>
+    <p>Before a company buys clean energy tax credits, someone has to check a stack of documents: the IRS registration, a signed cost audit, wage and apprenticeship records, the date the project went live. This agent reads a deal's folder, checks it against a diligence checklist, and tells the deal team what's missing and who owns it.</p>
+    <ul>
+      <li>Claude only reads and quotes. Code checks every quote appears word for word in the document it names, and that the value is actually in the quote. No quote, no fact.</li>
+      <li>Code makes every decision: missing documents, unsigned drafts, documents that disagree, whether basis times rate equals the credit, and days to close. If two documents give different dates, it flags both instead of picking one.</li>
+      <li>First run on three fictional deals caught an unsigned draft audit, a missing wage file and two different go-live dates. Checks that rely on a draft are held back as "not checked yet" instead of marked clear.</li>
+      <li>Next: approved updates written to HubSpot, and a weekly view of time in each deal stage.</li>
+    </ul>
+    <p class="stack"><span class="label">Stack:</span> Python · Claude API · HubSpot · GitHub Actions · pytest.</p>
+    <p><a href="https://github.com/Nashmahler/diligence-agent">View the repo →</a></p>
+  </article>
+
+  <article class="card">
+    <div class="meta"><span class="pill">Shipped</span><span>Week 7 · Dec 2026</span></div>
+    <h3>Garage Log</h3>
+    <p>A storage-updates demo for a collector-car storage shop. Owners who store a $300K car want to know it's being looked after; this turns the shop's routine care into a regular text with a photo that the owner actually sees.</p>
+    <ul>
+      <li>Battery checks, start-ups, washes and registration reminders are worked out in code from the shop's care rules, so the Today list is never a guess.</li>
+      <li>A monthly owner report adds a market watch: Perplexity finds recent auction sales of the owner's model and Grok lists each price with the exact words that state it. Code keeps a sale only if the quote is word for word in the search result and the price is in the quote; the link always comes from the search, never the model.</li>
+      <li>Owner texts like "Can you have the Bronco ready Saturday around 10?" become proposed pickup tasks. Code checks the car belongs to that owner and the time is real, and nothing becomes a task until a person confirms it.</li>
+      <li>New tools this week: Grok and Perplexity. 31 automated tests.</li>
+    </ul>
+    <p class="stack"><span class="label">Stack:</span> HTML/JS · Python · Grok API · Perplexity Search · GitHub Actions · pytest.</p>
+    <p><a href="https://nashmahler.github.io/garage-log/">Try it on your phone →</a> · <a href="https://github.com/Nashmahler/garage-log">Code →</a></p>
+  </article>
+
+  <article class="card">
     <div class="meta"><span class="pill">Shipped</span><span>Week 6 · Dec 2026</span></div>
     <h3>People Helpdesk</h3>
     <p>A Slack helpdesk for People-team questions. Employees type <code>/askpeople</code> and get an answer from the company handbook in about 30 seconds, with the exact rule quoted underneath. If the handbook doesn't cover it, a person does.</p>
