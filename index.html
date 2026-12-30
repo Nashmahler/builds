@@ -86,6 +86,21 @@
   <h2 class="section">Builds</h2>
 
   <article class="card">
+    <div class="meta"><span class="pill">Shipped</span><span>Week 9 · Dec 2026</span></div>
+    <h3>Exa Enrichment</h3>
+    <p>CRM records go stale fast: no headquarters, no headcount, no idea what the company does. This fills in the blanks in HubSpot using Exa search, but only with facts it can prove, and only after a person approves the exact changes.</p>
+    <ul>
+      <li>Exa finds the pages and pulls out each fact with a quote and a link. Code keeps a fact only if the quote is word for word on that page and the value is inside the quote. Anything else is dropped with the reason.</li>
+      <li>A plan run writes nothing. It shows every change with its source and gets an id; the write step refuses unless you give that exact id, and refuses edited or stale plans. My own first try was refused because I pasted the wrong id.</li>
+      <li>Never overwrites: a value already in HubSpot that disagrees is flagged as a conflict. Each company is re-read right before writing, written in one update, and a second run writes nothing.</li>
+      <li>The live run caught a founder's name in a description, database text passed off as the company's own site, and a headquarters that changed between runs. Each became a check in code, or a reason a person approves.</li>
+    </ul>
+    <img src="assets/exa-enrichment.png" alt="A Vercel company record in HubSpot with the city filled in and a note reading Enriched with Exa, each value quotes its source" loading="lazy">
+    <p class="stack"><span class="label">Stack:</span> Python · Exa API · HubSpot API · GitHub Actions · pytest.</p>
+    <p><a href="https://github.com/Nashmahler/exa-enrichment">View the repo →</a></p>
+  </article>
+
+  <article class="card">
     <div class="meta"><span class="pill wip">Building</span><span>Week 8 · Dec 2026</span></div>
     <h3>Diligence Agent</h3>
     <p>Before a company buys clean energy tax credits, someone has to check a stack of documents: the IRS registration, a signed cost audit, wage and apprenticeship records, the date the project went live. This agent reads a deal's folder, checks it against a diligence checklist, and tells the deal team what's missing and who owns it.</p>

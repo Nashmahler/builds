@@ -8,6 +8,7 @@ An agent I built reads 30,000+ open roles at 300+ companies four mornings a week
 
 | Week | Build | Status |
 |---|---|---|
+| 9 | [Exa Enrichment](https://github.com/Nashmahler/exa-enrichment): fills in HubSpot company records from Exa search, keeps only facts it can quote word for word, and writes only an approved plan | Shipped |
 | 8 | [Diligence Agent](https://github.com/Nashmahler/diligence-agent): checks clean energy tax credit deals against a diligence checklist, quotes every fact, and flags what's missing and who owns it | Building |
 | 7 | [Garage Log](https://github.com/Nashmahler/garage-log): care updates and a verified market watch for a collector-car storage shop ([try it](https://nashmahler.github.io/garage-log/)) | Shipped |
 | 6 | [People Helpdesk](https://github.com/Nashmahler/people-helpdesk): a Slack helpdesk that answers from the handbook, checks every answer in code, and hands everything else to a person | Shipped |
